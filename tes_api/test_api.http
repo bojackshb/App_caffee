@@ -1,0 +1,228 @@
+### =========================
+### ROOT
+### =========================
+
+GET http://127.0.0.1:8000/
+
+###
+
+GET http://127.0.0.1:8000/health
+
+
+### =========================
+### COFFEES API
+### =========================
+
+### Get all coffees
+GET http://127.0.0.1:8000/api/v1/coffees
+
+###
+
+### Create coffee
+POST http://127.0.0.1:8000/api/v1/coffees/
+Content-Type: application/json
+
+{
+  "nom_cafe": "Espresso",
+  "categorie": "Strong",
+  "prix_base": 2.5
+}
+
+###
+
+### Get coffee by ID
+GET http://127.0.0.1:8000/api/v1/coffees/18
+
+###
+
+### Update coffee
+PUT http://127.0.0.1:8000/api/v1/coffees/5
+Content-Type: application/json
+
+{
+  "nom_cafe": "Espresso Deluxe",
+  "categorie": "Strong",
+  "prix_base": 3.0
+}
+
+###
+
+### Delete coffee
+DELETE http://127.0.0.1:8000/api/v1/coffees/20
+
+
+### =========================
+### CLIENTS API
+### =========================
+
+### Get clients
+GET http://127.0.0.1:8000/api/v1/clients
+
+###
+
+### Create client
+POST http://127.0.0.1:8000/api/v1/clients
+Content-Type: application/json
+
+{
+  "code_anonyme": "ANON-0000-0000-1000"
+}
+
+###
+
+### Get client by ID
+GET http://127.0.0.1:8000/api/v1/clients/55
+
+###
+
+### Get client sales
+GET http://127.0.0.1:8000/api/v1/clients/45/sales
+
+
+### =========================
+### SALES API
+### =========================
+
+### Get sales
+GET http://127.0.0.1:8000/api/v1/sales
+
+###
+
+### Create sale (SAFE IDs)
+POST http://127.0.0.1:8000/api/v1/sales
+Content-Type: application/json
+
+{
+  "sale_date": "2026-06-13",
+  "hour": 14,
+  "amount": 4.5,
+  "coffee_id": 18,
+  "payment_id": 1,
+  "client_id": 100,
+  "time_of_day": "Afternoon",
+  "month_name": "June",
+  "month_sort": 6,
+  "weekday_sort": 6
+}
+
+###
+
+### Get sale by ID
+GET http://127.0.0.1:8000/api/v1/sales/1000
+
+###
+
+### Count sales
+GET http://127.0.0.1:8000/api/v1/sales/count/total
+
+
+### =========================
+### ANALYTICS API
+### =========================
+
+### KPIs
+GET http://127.0.0.1:8000/api/v1/analytics/kpis
+
+###
+
+### Revenue by month
+GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-month
+
+###
+
+### Revenue by coffee
+GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-coffee
+
+###
+
+### Revenue by time of day
+GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-time-of-day
+
+###
+
+### Revenue by payment
+GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-payment
+
+###
+
+### Sales by hour
+GET http://127.0.0.1:8000/api/v1/analytics/sales/by-hour
+
+###
+
+### Top clients
+GET http://127.0.0.1:8000/api/v1/analytics/top-clients
+
+
+### =========================
+### PREDICTIONS API
+### =========================
+
+### Get predictions
+GET http://127.0.0.1:8000/api/v1/predictions/
+
+###
+
+### Create prediction (SAFE)
+POST http://127.0.0.1:8000/api/v1/predictions
+Content-Type: application/json
+
+{
+  "forecast_date": "2026-06-12",
+  "predicted_price": 5.2,
+  "confidence": 0.89,
+  "coffee_id": 18,
+  "sale_id": null
+}
+
+###
+
+### Batch predictions (SAFE IDS)
+POST http://127.0.0.1:8000/api/v1/predictions/batch
+Content-Type: application/json
+
+[
+  {
+    "forecast_date": "2026-06-13",
+    "predicted_price": 5.1,
+    "confidence": 0.88,
+    "coffee_id": 18
+  },
+  {
+    "forecast_date": "2026-06-14",
+    "predicted_price": 5.3,
+    "confidence": 0.90,
+    "coffee_id": 18
+  }
+]
+
+
+### =========================
+### REPORTS API
+### =========================
+
+### Get reports
+GET http://127.0.0.1:8000/api/v1/reports/
+
+###
+
+### Create report (SAFE)
+POST http://127.0.0.1:8000/api/v1/reports/
+Content-Type: application/json
+
+{
+  "period": "June",
+  "total_sales": 1200.50,
+  "generated_by": 1,
+  "notes": "Monthly report"
+}
+
+###
+
+### Generate report automatically
+POST http://127.0.0.1:8000/api/v1/reports/generate/June?generated_by=5
+
+###
+
+### Get report by ID
+GET http://127.0.0.1:8000/api/v1/reports/5
