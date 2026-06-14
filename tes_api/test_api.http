@@ -10,16 +10,48 @@ GET http://127.0.0.1:8000/health
 
 
 ### =========================
+### AUTH API
+### =========================
+
+POST  http://127.0.0.1:8000/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ahmed",
+  "email": "ahmed@test.com",
+  "password": "123456"
+}
+
+
+### LOGIN
+POST http://127.0.0.1:8000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "ahmed@test.com",
+  "password": "123456"
+}
+
+###
+
+### PROFILE
+GET http://127.0.0.1:8000/api/v1/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
+
+
+### =========================
 ### COFFEES API
 ### =========================
 
 ### Get all coffees
 GET http://127.0.0.1:8000/api/v1/coffees
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Create coffee
 POST http://127.0.0.1:8000/api/v1/coffees/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -30,13 +62,17 @@ Content-Type: application/json
 
 ###
 
+
+
 ### Get coffee by ID
 GET http://127.0.0.1:8000/api/v1/coffees/18
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Update coffee
 PUT http://127.0.0.1:8000/api/v1/coffees/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -49,7 +85,7 @@ Content-Type: application/json
 
 ### Delete coffee
 DELETE http://127.0.0.1:8000/api/v1/coffees/20
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ### =========================
 ### CLIENTS API
@@ -57,11 +93,13 @@ DELETE http://127.0.0.1:8000/api/v1/coffees/20
 
 ### Get clients
 GET http://127.0.0.1:8000/api/v1/clients
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Create client
 POST http://127.0.0.1:8000/api/v1/clients
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -72,12 +110,13 @@ Content-Type: application/json
 
 ### Get client by ID
 GET http://127.0.0.1:8000/api/v1/clients/55
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Get client sales
 GET http://127.0.0.1:8000/api/v1/clients/45/sales
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ### =========================
 ### SALES API
@@ -85,11 +124,13 @@ GET http://127.0.0.1:8000/api/v1/clients/45/sales
 
 ### Get sales
 GET http://127.0.0.1:8000/api/v1/sales
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Create sale (SAFE IDs)
 POST http://127.0.0.1:8000/api/v1/sales
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -109,11 +150,13 @@ Content-Type: application/json
 
 ### Get sale by ID
 GET http://127.0.0.1:8000/api/v1/sales/1000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Count sales
 GET http://127.0.0.1:8000/api/v1/sales/count/total
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 
 ### =========================
@@ -122,36 +165,43 @@ GET http://127.0.0.1:8000/api/v1/sales/count/total
 
 ### KPIs
 GET http://127.0.0.1:8000/api/v1/analytics/kpis
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Revenue by month
 GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-month
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Revenue by coffee
 GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-coffee
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Revenue by time of day
 GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-time-of-day
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Revenue by payment
 GET http://127.0.0.1:8000/api/v1/analytics/revenue/by-payment
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Sales by hour
 GET http://127.0.0.1:8000/api/v1/analytics/sales/by-hour
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Top clients
 GET http://127.0.0.1:8000/api/v1/analytics/top-clients
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 
 ### =========================
@@ -160,11 +210,13 @@ GET http://127.0.0.1:8000/api/v1/analytics/top-clients
 
 ### Get predictions
 GET http://127.0.0.1:8000/api/v1/predictions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Create prediction (SAFE)
 POST http://127.0.0.1:8000/api/v1/predictions
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -172,13 +224,14 @@ Content-Type: application/json
   "predicted_price": 5.2,
   "confidence": 0.89,
   "coffee_id": 18,
-  "sale_id": null
+  "sale_id": 200
 }
 
 ###
 
 ### Batch predictions (SAFE IDS)
 POST http://127.0.0.1:8000/api/v1/predictions/batch
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 [
@@ -203,11 +256,13 @@ Content-Type: application/json
 
 ### Get reports
 GET http://127.0.0.1:8000/api/v1/reports/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 
 ###
 
 ### Create report (SAFE)
 POST http://127.0.0.1:8000/api/v1/reports/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 Content-Type: application/json
 
 {
@@ -221,8 +276,9 @@ Content-Type: application/json
 
 ### Generate report automatically
 POST http://127.0.0.1:8000/api/v1/reports/generate/June?generated_by=5
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg
 ###
 
 ### Get report by ID
 GET http://127.0.0.1:8000/api/v1/reports/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhaG1lZEB0ZXN0LmNvbSIsImV4cCI6MTc4MTQ1MjQ1OX0.hT1MJBouGV8_kL0nglrZM0ei5jctKfrcCoi9WQr5Phg

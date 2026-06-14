@@ -7,8 +7,9 @@ from datetime import date
 from app.db import get_db
 from app.models.models import CoffeeSale, CoffeeType, PaymentMode,Client
 from app.schemas.schemas import CoffeeSaleCreate, CoffeeSaleOut
+from app.auth.dependencies import get_current_user
 
-router = APIRouter(tags=["Sales"])
+router = APIRouter(tags=["Sales"],dependencies=[Depends(get_current_user)])
 
 
 # ───────────────────────── LIST ─────────────────────────

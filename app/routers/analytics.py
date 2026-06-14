@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from typing import List
+from app.auth.dependencies import get_current_user
 
 from app.db import get_db
 
@@ -22,7 +23,8 @@ from app.schemas.schemas import (
 )
 
 router = APIRouter(
-    tags=["Analytics"]
+    tags=["Analytics"],
+    dependencies=[Depends(get_current_user)]
 )
 
 

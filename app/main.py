@@ -11,6 +11,7 @@ from app.routers import (
     analytics,
     predictions,
     reports,
+    auth
 )
 
 # Crée les tables (dev uniquement)
@@ -36,6 +37,8 @@ app.add_middleware(
 # -------------------------
 # ROUTERS
 # -------------------------
+
+app.include_router(auth.router,prefix="/api/v1/auth",tags=["Auth"])
 app.include_router(sales.router, prefix="/api/v1/sales", tags=["Sales"])
 app.include_router(coffees.router, prefix="/api/v1/coffees", tags=["Coffees"])
 app.include_router(clients.router, prefix="/api/v1/clients", tags=["Clients"])

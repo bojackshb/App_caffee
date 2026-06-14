@@ -7,8 +7,9 @@ from datetime import date
 from app.db import get_db
 from app.models.models import MLPrediction, CoffeeType
 from app.schemas.schemas import MLPredictionCreate, MLPredictionOut
+from app.auth.dependencies import get_current_user
 
-router = APIRouter(tags=["Predictions"])
+router = APIRouter(tags=["Predictions"],dependencies=[Depends(get_current_user)])
 
 
 # ───────────────────────── LIST ─────────────────────────

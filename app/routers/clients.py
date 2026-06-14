@@ -2,12 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from typing import List
+from app.auth.dependencies import get_current_user
 
 from app.db import get_db
 from app.models.models import Client, CoffeeSale
 from app.schemas.schemas import ClientCreate, ClientOut
 
-router = APIRouter(tags=["Clients"])
+router = APIRouter(tags=["Clients"], dependencies=[Depends(get_current_user)])
 
 
 # ───────────────────────────────

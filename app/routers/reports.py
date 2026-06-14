@@ -7,8 +7,9 @@ from datetime import datetime
 from app.db import get_db
 from app.models.models import Report, CoffeeSale, User
 from app.schemas.schemas import ReportCreate, ReportOut
+from app.auth.dependencies import get_current_user
 
-router = APIRouter(tags=["Reports"])
+router = APIRouter(tags=["Reports"],dependencies=[Depends(get_current_user)])
 
 
 # ───────────────────────── LIST ─────────────────────────
